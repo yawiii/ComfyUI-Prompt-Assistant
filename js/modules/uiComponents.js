@@ -2135,6 +2135,7 @@ export function createMultiSelectListbox(options) {
 
     // 创建透明背景层
     const overlay = document.createElement('div');
+    overlay.className = 'pa-multi-listbox-overlay';
     overlay.style.cssText = `
         position: fixed;
         top: 0;
@@ -2206,7 +2207,7 @@ export function createSplitButton(options) {
     const { label = '', icon = '', className = '', onClick = () => { }, items = [], align = 'left' } = options;
 
     const container = document.createElement('div');
-    container.className = `p-splitbutton p-component${className ? ' ' + className : ''}`;
+    container.className = `p-splitbutton p-component pa-split-button${className ? ' ' + className : ''}`;
     container.style.display = 'inline-flex';
     container.style.position = 'relative';
 

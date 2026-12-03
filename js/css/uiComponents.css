@@ -46,9 +46,14 @@
 .pa-dropdown-panel,
 .pa-confirm-popup,
 .pa-context-menu,
+.button-context-menu,
 .pa-tooltip,
+.tag_tooltip,
+.statustip,
 .pa-multi-listbox,
 .prompt-assistant-container,
+.promptwidget-settings-row,
+.pa-split-button,
 .popup_container,
 .caption-frame-dialog,
 .image-assistant-copy-dialog {
@@ -130,6 +135,7 @@
     --p-surface-700: var(--fg-color, #fff);
     --p-green-500: var(--color-emerald-400, #34d399);
     --p-green-600: var(--color-emerald-500, #10b981);
+    --p-red-400: var(--error-text, #f87171);
     --p-red-500: var(--color-red-500, #ef4444);
     --p-red-600: #dc2626;
     --p-orange-500: var(--color-orange-600, #ea580c);
@@ -163,10 +169,12 @@
 .pa-dropdown-panel,
 .pa-confirm-popup,
 .pa-context-menu,
+.button-context-menu,
 .pa-tooltip,
 .popup_container,
 .caption-frame-dialog,
 .image-assistant-copy-dialog,
+.pa-multi-listbox-overlay,
 .pa-multi-listbox {
     pointer-events: auto;
 }
@@ -433,30 +441,107 @@
     flex: 0 0 auto;
 }
 
-.settings-modal .p-button,
-.promptwidget-settings-row .p-button {
+/* ---插件内部 .p-button / .p-inputtext 兼容样式（仅作用于插件自身容器，避免依赖宿主 PrimeVue）--- */
+:where(.settings-modal, .pa-confirm-popup, .pa-multi-listbox, .popup_container, .caption-frame-dialog, .promptwidget-settings-row, .pa-split-button) .p-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.4rem;
     border-radius: 6px;
-    border: 1px solid transparent;
-    background: var(--p-button-primary-background, var(--content-bg, #2a2a2a));
-    color: var(--p-button-primary-color, var(--fg-color, #fff));
-    padding: 0.4rem 0.85rem;
+    border: 1px solid var(--p-button-primary-border-color, transparent);
+    background: var(--p-button-primary-background, var(--primary-bg, #3b82f6));
+    color: var(--p-button-primary-color, #fff);
+    padding: 0.45rem 0.9rem;
     cursor: pointer;
     font: inherit;
+    line-height: 1.2;
+    white-space: nowrap;
+    user-select: none;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s, opacity 0.2s;
 }
 
-.settings-modal .p-button.p-button-secondary {
-    background: var(--p-button-secondary-background);
-    color: var(--p-button-secondary-color);
+:where(.settings-modal, .pa-confirm-popup, .pa-multi-listbox, .popup_container, .caption-frame-dialog, .promptwidget-settings-row, .pa-split-button) .p-button:hover:not(:disabled) {
+    background: var(--p-button-primary-hover-background, var(--primary-hover-bg, #2563eb));
+    border-color: var(--p-button-primary-hover-border-color, transparent);
+    color: var(--p-button-primary-hover-color, #fff);
+}
+
+:where(.settings-modal, .pa-confirm-popup, .pa-multi-listbox, .popup_container, .caption-frame-dialog, .promptwidget-settings-row, .pa-split-button) .p-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+:where(.settings-modal, .pa-confirm-popup, .pa-multi-listbox, .popup_container, .caption-frame-dialog, .promptwidget-settings-row, .pa-split-button) .p-button.p-button-sm {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.85rem;
+}
+
+:where(.settings-modal, .pa-confirm-popup, .pa-multi-listbox, .popup_container, .caption-frame-dialog, .promptwidget-settings-row, .pa-split-button) .p-button.p-button-icon-only {
+    padding: 0.35rem 0.5rem;
+}
+
+:where(.settings-modal, .pa-confirm-popup, .pa-multi-listbox, .popup_container, .caption-frame-dialog, .promptwidget-settings-row, .pa-split-button) .p-button.p-button-secondary {
+    background: var(--p-button-secondary-background, var(--content-bg, #2a2a2a));
+    color: var(--p-button-secondary-color, var(--fg-color, #fff));
+    border-color: var(--p-dialog-border-color, var(--border-color, #3a3a3a));
+}
+
+:where(.settings-modal, .pa-confirm-popup, .pa-multi-listbox, .popup_container, .caption-frame-dialog, .promptwidget-settings-row, .pa-split-button) .p-button.p-button-secondary:hover:not(:disabled) {
+    background: var(--p-button-secondary-hover-background, var(--content-hover-bg, #333));
+    color: var(--p-button-secondary-color, var(--fg-color, #fff));
+}
+
+:where(.settings-modal, .pa-confirm-popup, .pa-multi-listbox, .popup_container, .caption-frame-dialog, .promptwidget-settings-row, .pa-split-button) .p-button.p-button-danger {
+    background: var(--p-button-danger-background, #ef4444);
+    color: var(--p-button-danger-color, #fff);
+    border-color: var(--p-button-danger-border-color, transparent);
+}
+
+:where(.settings-modal, .pa-confirm-popup, .pa-multi-listbox, .popup_container, .caption-frame-dialog, .promptwidget-settings-row, .pa-split-button) .p-button.p-button-danger:hover:not(:disabled) {
+    background: var(--p-button-danger-hover-background, #dc2626);
+    color: var(--p-button-danger-color, #fff);
+}
+
+:where(.settings-modal, .pa-confirm-popup, .pa-multi-listbox, .popup_container, .caption-frame-dialog, .promptwidget-settings-row, .pa-split-button) .p-button.p-button-text {
+    background: transparent;
+    border-color: transparent;
+    color: var(--p-button-text-secondary-color, var(--fg-color, #fff));
+}
+
+:where(.settings-modal, .pa-confirm-popup, .pa-multi-listbox, .popup_container, .caption-frame-dialog, .promptwidget-settings-row, .pa-split-button) .p-button.p-button-text:hover:not(:disabled) {
+    background: var(--p-button-text-secondary-hover-background, var(--content-hover-bg, #333));
+    color: var(--p-text-color, var(--fg-color, #fff));
 }
 
 .promptwidget-settings-row .p-button {
     background: var(--content-bg, #2a2a2a);
     color: var(--fg-color, #fff);
     border-color: var(--border-color, #3a3a3a);
+}
+
+.promptwidget-settings-row .p-button:hover:not(:disabled) {
+    background: var(--content-hover-bg, #333);
+    border-color: var(--p-inputtext-hover-border-color, #737373);
+}
+
+:where(.settings-modal, .pa-confirm-popup, .pa-multi-listbox, .popup_container, .caption-frame-dialog) .p-inputtext:not(.pa-dropdown-label) {
+    background: var(--p-inputtext-background, var(--comfy-input-bg, #262626));
+    color: var(--p-inputtext-color, var(--input-text, #fff));
+    border: 1px solid var(--p-inputtext-border-color, var(--border-color, #3a3a3a));
+    border-radius: var(--p-inputtext-border-radius, 6px);
+    padding: 0.5rem 0.75rem;
+    font: inherit;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+:where(.settings-modal, .pa-confirm-popup, .pa-multi-listbox, .popup_container, .caption-frame-dialog) .p-inputtext:not(.pa-dropdown-label):hover:not(:focus) {
+    border-color: var(--p-inputtext-hover-border-color, #737373);
+}
+
+:where(.settings-modal, .pa-confirm-popup, .pa-multi-listbox, .popup_container, .caption-frame-dialog) .p-inputtext:not(.pa-dropdown-label):focus {
+    border-color: var(--p-inputtext-focus-border-color, #60a5fa);
+    box-shadow: var(--p-inputtext-focus-ring-shadow, 0 0 0 1px #60a5fa);
 }
 
 /* 表单部分样式 */
@@ -732,9 +817,14 @@
 }
 
 .pa-dropdown .pa-dropdown-label {
+    display: flex;
+    align-items: center;
     flex: 1 1 auto;
+    padding: 0 0.75rem;
     border: 0 none;
     color: var(--p-inputtext-color);
+    font-size: 0.9rem;
+    line-height: 1.2;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
