@@ -22,7 +22,24 @@
 ## **📣 Updates**
 
 <details open>
-<summary><strong>[2026-04-21] 🔥 V2.0.6</strong></summary>
+<summary><strong>[2026-12-03] 🔥 V2.0.7</strong></summary>
+
+> Sincere apologies for the hiatus over the past few months—I have been extremely busy with personal matters. Things have finally calmed down now, and I will be gradually resuming regular updates! A heartfelt thank you to all community contributors for your PRs and support during this time 🙏
+
+**Changes:**
+* **Multi-Image Batch Captioning** (PR #101, thanks to @MUJUN-2025): The Image Caption node now supports dynamic multi-image inputs (up to 9 images) with complete 12-language node translations.
+* **Major Canvas Rendering Performance Boost** (PR #84, thanks to @hein): Refactored the image caption assistant with a single global draw hook, viewport culling, and change detection, significantly improving smoothness in large workflows.
+* **Read-Only Deployment & Governed Builds Compliance**: Removed runtime writes to `js/version.js` in the plugin directory and switched to a read-only backend API endpoint for version info, ensuring compatibility with read-only containers and ComfyUI v0.40+ Governed Builds.
+
+**Fixes:**
+* **ComfyUI Frontend 1.59+ Full UI & Style Compatibility** (PR #113, thanks to @AhuiCode): Fixed transparent/unclickable settings dialogs, semi-transparent right-click context menus, misaligned settings dropdown labels, and unstyled popup buttons caused by the removal of PrimeVue in the latest ComfyUI frontend.
+* **CSV Tag Cache Fix** (PR #82, thanks to @陳彥任): Prevented browser caching on CSV tag requests so tag updates take effect immediately (Issue #81).
+* **Stability Fixes**: Fixed an issue where node cleanup accidentally cleared prompt history, and improved Ollama timeout error formatting.
+
+</details>
+
+<details>
+<summary><strong>[2026-04-21] V2.0.6</strong></summary>
 
 **Changes:**
 * **V3 Architecture Upgrade**: Fully refactored node backend to align with ComfyUI V3 API standards for enhanced stability and performance.
