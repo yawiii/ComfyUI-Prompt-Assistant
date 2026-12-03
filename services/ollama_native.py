@@ -18,6 +18,22 @@ from .ollama_utils import (
 
 class OllamaNativeAdapter:
     @staticmethod
+    def _format_request_error(
+        req_err: Exception,
+        provider_label: str = "Ollama",
+        timeout: Optional[float] = None,
+    ) -> str:
+        """统一格式化请求异常，避免 TimeoutError 转字符串为空导致错误信息缺失"""
+        err_detail = str(req_err).strip()
+        if isinstance(req_err, (httpx.TimeoutException, asyncio.TimeoutError, TimeoutError)):
+            timeout_hint = f"（{int(timeout)}s）" if timeout else ""
+            extra = f": {err_detail}" if err_detail else ""
+            return f"{provider_label} 请求超时{timeout_hint}{extra}"
+        if not err_detail:
+            err_detail = type(req_err).__name__
+        return f"{provider_label} 请求异常: {err_detail}"
+
+    @staticmethod
     async def stream_chat(
         *,
         model: str,
@@ -195,9 +211,12 @@ class OllamaNativeAdapter:
                 pbar.cancel(f"任务被中断 | 服务:{provider_label}")
                 return {"success": False, "error": "任务被中断", "interrupted": True}
             except Exception as req_err:
+                error_msg = OllamaNativeAdapter._format_request_error(
+                    req_err, provider_label=provider_label, timeout=timeout
+                )
                 if pbar:
-                    pbar.error(f"{provider_label} 请求异常: {req_err}")
-                return {"success": False, "error": f"{provider_label} 请求异常: {req_err}"}
+                    pbar.error(error_msg)
+                return {"success": False, "error": error_msg}
             finally:
                 if not monitor_task.done():
                     monitor_task.cancel()

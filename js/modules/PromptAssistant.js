@@ -526,16 +526,11 @@ class PromptAssistant {
 
             // 如果有实例需要清理
             if (keysToDelete.length > 0) {
-                let historyCount = 0;
                 let tagCount = 0;
                 let instanceNames = [];
 
                 try {
-                    // 统计并清理历史记录
-                    const allHistory = HistoryCacheService.getAllHistory();
-                    historyCount = allHistory.filter(item => item.node_id === nodeId).length;
-                    HistoryCacheService.clearNodeHistory(nodeId);
-
+                    // 仅清理实例与标签缓存，保留 localStorage 中的历史记录（避免重绘/重建或删节点误清空历史）
                     // 统计并清理标签缓存
                     keysToDelete.forEach(key => {
                         const instance = PromptAssistant.getInstance(key);
@@ -557,14 +552,12 @@ class PromptAssistant {
                     });
 
                     if (!silent) {
-                        // 获取当前剩余的统计信息
                         const remainingInstances = PromptAssistant.instances.size;
-                        // 获取标签缓存统计
                         const tagStats = TagCacheService.getTagStats();
                         const remainingTags = tagStats.total;
                         const remainingHistory = HistoryCacheService.getAllHistory().length;
 
-                        logger.log(`[清理汇总] 节点ID: ${nodeId} | 清理实例: ${instanceNames.join(', ')} | 历史记录清理: ${historyCount}条 | 标签缓存清理: ${tagCount}个`);
+                        logger.log(`[清理汇总] 节点ID: ${nodeId} | 清理实例: ${instanceNames.join(', ')} | 标签缓存清理: ${tagCount}个 | 剩余实例: ${remainingInstances}个 | 剩余标签: ${remainingTags}个 | 保留历史: ${remainingHistory}条`);
                     }
                 } catch (error) {
                     logger.error(`[节点清理] 失败 | 节点ID: ${nodeId} | 错误: ${error.message}`);
@@ -573,19 +566,13 @@ class PromptAssistant {
             return;
         }
 
-        // 清理所有实例和历史
+        // 清理所有实例（保留历史记录，避免切换渲染模式/开关总开关/初始化异常误清空历史）
         const beforeCleanupSize = PromptAssistant.instances.size;
         if (beforeCleanupSize > 0) {
-            let totalHistoryCount = 0;
             let totalTagCount = 0;
             let allInstanceNames = [];
 
             try {
-                // 统计并清理所有历史记录
-                const allHistory = HistoryCacheService.getAllHistory();
-                totalHistoryCount = allHistory.length;
-                HistoryCacheService.clearAllHistory();
-
                 // 统计标签缓存
                 const tagStats = TagCacheService.getTagStats();
                 totalTagCount = tagStats.total;
@@ -605,8 +592,9 @@ class PromptAssistant {
                 PromptAssistant.instances.clear();
 
                 if (!silent) {
-                    logger.log(`[全局清理] 实例: ${allInstanceNames.join(', ')} | 历史: ${totalHistoryCount}条 | 标签: ${totalTagCount}个`);
-                    logger.log(`[剩余统计] 小助手实例: 0个 | 标签缓存: 0个 | 节点历史缓存: 0条`);
+                    const remainingHistory = HistoryCacheService.getAllHistory().length;
+                    logger.log(`[全局清理] 实例: ${allInstanceNames.join(', ')} | 标签: ${totalTagCount}个 | 保留历史: ${remainingHistory}条`);
+                    logger.log(`[剩余统计] 小助手实例: 0个 | 标签缓存: 0个 | 节点历史缓存: ${remainingHistory}条`);
                 }
             } catch (error) {
                 logger.error(`[全局清理] 失败 | 错误: ${error.message}`);

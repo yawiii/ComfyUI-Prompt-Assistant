@@ -51,6 +51,38 @@
                 "name": "Image",
                 "tooltip": "Image d'entrée"
             },
+            "image2": {
+                "name": "Image 2",
+                "tooltip": "Image supplémentaire facultative (fusionnée en une seule requête)"
+            },
+            "image3": {
+                "name": "Image 3",
+                "tooltip": "Image supplémentaire facultative (fusionnée en une seule requête)"
+            },
+            "image4": {
+                "name": "Image 4",
+                "tooltip": "Image supplémentaire facultative (fusionnée en une seule requête)"
+            },
+            "image5": {
+                "name": "Image 5",
+                "tooltip": "Image supplémentaire facultative (fusionnée en une seule requête)"
+            },
+            "image6": {
+                "name": "Image 6",
+                "tooltip": "Image supplémentaire facultative (fusionnée en une seule requête)"
+            },
+            "image7": {
+                "name": "Image 7",
+                "tooltip": "Image supplémentaire facultative (fusionnée en une seule requête)"
+            },
+            "image8": {
+                "name": "Image 8",
+                "tooltip": "Image supplémentaire facultative (fusionnée en une seule requête)"
+            },
+            "image9": {
+                "name": "Image 9",
+                "tooltip": "Image supplémentaire facultative (fusionnée en une seule requête)"
+            },
             "rule": {
                 "name": "Règle",
                 "tooltip": "Règle prédéfinie pour le sous-titrage"

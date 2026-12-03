@@ -51,6 +51,38 @@
                 "name": "Image",
                 "tooltip": "Input image"
             },
+            "image2": {
+                "name": "Image 2",
+                "tooltip": "Optional extra image (merged into one multi-image request)"
+            },
+            "image3": {
+                "name": "Image 3",
+                "tooltip": "Optional extra image (merged into one multi-image request)"
+            },
+            "image4": {
+                "name": "Image 4",
+                "tooltip": "Optional extra image (merged into one multi-image request)"
+            },
+            "image5": {
+                "name": "Image 5",
+                "tooltip": "Optional extra image (merged into one multi-image request)"
+            },
+            "image6": {
+                "name": "Image 6",
+                "tooltip": "Optional extra image (merged into one multi-image request)"
+            },
+            "image7": {
+                "name": "Image 7",
+                "tooltip": "Optional extra image (merged into one multi-image request)"
+            },
+            "image8": {
+                "name": "Image 8",
+                "tooltip": "Optional extra image (merged into one multi-image request)"
+            },
+            "image9": {
+                "name": "Image 9",
+                "tooltip": "Optional extra image (merged into one multi-image request)"
+            },
             "rule": {
                 "name": "Rule",
                 "tooltip": "Preset rule for captioning"

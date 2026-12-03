@@ -51,6 +51,38 @@
                 "name": "Imagem",
                 "tooltip": "Imagem de entrada"
             },
+            "image2": {
+                "name": "Imagem 2",
+                "tooltip": "Imagem adicional opcional (combinada em uma única solicitação)"
+            },
+            "image3": {
+                "name": "Imagem 3",
+                "tooltip": "Imagem adicional opcional (combinada em uma única solicitação)"
+            },
+            "image4": {
+                "name": "Imagem 4",
+                "tooltip": "Imagem adicional opcional (combinada em uma única solicitação)"
+            },
+            "image5": {
+                "name": "Imagem 5",
+                "tooltip": "Imagem adicional opcional (combinada em uma única solicitação)"
+            },
+            "image6": {
+                "name": "Imagem 6",
+                "tooltip": "Imagem adicional opcional (combinada em uma única solicitação)"
+            },
+            "image7": {
+                "name": "Imagem 7",
+                "tooltip": "Imagem adicional opcional (combinada em uma única solicitação)"
+            },
+            "image8": {
+                "name": "Imagem 8",
+                "tooltip": "Imagem adicional opcional (combinada em uma única solicitação)"
+            },
+            "image9": {
+                "name": "Imagem 9",
+                "tooltip": "Imagem adicional opcional (combinada em uma única solicitação)"
+            },
             "rule": {
                 "name": "Regra",
                 "tooltip": "Regra predefinida para geração de legenda"

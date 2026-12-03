@@ -29,6 +29,36 @@ function getImageSlots(node) {
 }
 
 /**
+ * 解析图像槽位的本地化显示名称（优先使用 ComfyUI 从 nodeDefs.json 注入的 localized_name）
+ */
+function resolveSlotLocalizedName(node, name) {
+    const cached = node._dynImgLocalizedNames?.get(name);
+    if (cached) return cached;
+
+    // 兜底：若槽位被动态重建且缓存缺失，复用主槽 image 的本地化前缀拼接序号
+    const match = /^image([2-9])$/.exec(name);
+    if (!match) return undefined;
+    const primarySlot = node.inputs?.find((s) => s.name === "image");
+    const primaryLabel = primarySlot?.localized_name || primarySlot?.label;
+    if (!primaryLabel || primaryLabel === "image") return undefined;
+
+    const sep = /^[A-Za-z]/.test(primaryLabel) ? " " : "";
+    return `${primaryLabel}${sep}${match[1]}`;
+}
+
+/**
+ * 动态追加图像输入槽位并保留其本地化显示名称
+ */
+function addImageSlot(node, name) {
+    const localizedName = resolveSlotLocalizedName(node, name);
+    const extra = localizedName ? { localized_name: localizedName } : undefined;
+    const added = node.addInput(name, "IMAGE", extra);
+    if (added && localizedName && !added.localized_name) {
+        added.localized_name = localizedName;
+    }
+}
+
+/**
  * 按规则同步节点的图像输入槽位：
  * - 从 image 开始的连续已连接链 + 一个空槽位 = 应显示的槽位集合
  * - 链尾全部连接且未达上限时，追加下一个空槽位
@@ -79,7 +109,7 @@ function applyDynamicInputs(node) {
         // 追加下一个空槽位
         if (target > imgSlots.length) {
             const n = imgSlots.length + 1;
-            node.addInput(n === 1 ? "image" : `image${n}`, "IMAGE");
+            addImageSlot(node, n === 1 ? "image" : `image${n}`);
         }
     } finally {
         node._dynImgLock = false;
@@ -103,7 +133,7 @@ function restoreFromSavedInputs(node, info) {
     for (let n = 2; n <= linkedCount; n++) {
         const name = `image${n}`;
         if (!node.inputs.some((s) => s.name === name)) {
-            node.addInput(name, "IMAGE");
+            addImageSlot(node, name);
         }
     }
 
@@ -125,13 +155,19 @@ app.registerExtension({
 
         const proto = nodeType.prototype;
 
-        // 创建时：移除 image2~image9，只保留 image
+        // 创建时：缓存本地化名称后移除 image2~image9，只保留 image
         const origOnNodeCreated = proto.onNodeCreated;
         proto.onNodeCreated = function () {
             const r = origOnNodeCreated ? origOnNodeCreated.apply(this, arguments) : undefined;
             if (Array.isArray(this.inputs)) {
+                this._dynImgLocalizedNames = this._dynImgLocalizedNames || new Map();
                 for (let i = this.inputs.length - 1; i >= 0; i--) {
-                    if (/^image[2-9]$/.test(this.inputs[i].name || "")) {
+                    const slot = this.inputs[i];
+                    if (/^image[2-9]$/.test(slot.name || "")) {
+                        const localized = slot.localized_name || slot.label;
+                        if (localized && localized !== slot.name) {
+                            this._dynImgLocalizedNames.set(slot.name, localized);
+                        }
                         if (typeof this.removeInput === "function") {
                             this.removeInput(i);
                         } else {

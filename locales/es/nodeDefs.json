@@ -51,6 +51,38 @@
                 "name": "Imagen",
                 "tooltip": "Imagen de entrada"
             },
+            "image2": {
+                "name": "Imagen 2",
+                "tooltip": "Imagen adicional opcional (combinada en una sola solicitud)"
+            },
+            "image3": {
+                "name": "Imagen 3",
+                "tooltip": "Imagen adicional opcional (combinada en una sola solicitud)"
+            },
+            "image4": {
+                "name": "Imagen 4",
+                "tooltip": "Imagen adicional opcional (combinada en una sola solicitud)"
+            },
+            "image5": {
+                "name": "Imagen 5",
+                "tooltip": "Imagen adicional opcional (combinada en una sola solicitud)"
+            },
+            "image6": {
+                "name": "Imagen 6",
+                "tooltip": "Imagen adicional opcional (combinada en una sola solicitud)"
+            },
+            "image7": {
+                "name": "Imagen 7",
+                "tooltip": "Imagen adicional opcional (combinada en una sola solicitud)"
+            },
+            "image8": {
+                "name": "Imagen 8",
+                "tooltip": "Imagen adicional opcional (combinada en una sola solicitud)"
+            },
+            "image9": {
+                "name": "Imagen 9",
+                "tooltip": "Imagen adicional opcional (combinada en una sola solicitud)"
+            },
             "rule": {
                 "name": "Regla",
                 "tooltip": "Regla preestablecida para subtítulos"

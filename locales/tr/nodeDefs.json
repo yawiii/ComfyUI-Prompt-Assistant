@@ -51,6 +51,38 @@
                 "name": "Görüntü",
                 "tooltip": "Girdi görüntüsü"
             },
+            "image2": {
+                "name": "Görüntü 2",
+                "tooltip": "İsteğe bağlı ek görüntü (tek bir çoklu görüntü isteğinde birleştirilir)"
+            },
+            "image3": {
+                "name": "Görüntü 3",
+                "tooltip": "İsteğe bağlı ek görüntü (tek bir çoklu görüntü isteğinde birleştirilir)"
+            },
+            "image4": {
+                "name": "Görüntü 4",
+                "tooltip": "İsteğe bağlı ek görüntü (tek bir çoklu görüntü isteğinde birleştirilir)"
+            },
+            "image5": {
+                "name": "Görüntü 5",
+                "tooltip": "İsteğe bağlı ek görüntü (tek bir çoklu görüntü isteğinde birleştirilir)"
+            },
+            "image6": {
+                "name": "Görüntü 6",
+                "tooltip": "İsteğe bağlı ek görüntü (tek bir çoklu görüntü isteğinde birleştirilir)"
+            },
+            "image7": {
+                "name": "Görüntü 7",
+                "tooltip": "İsteğe bağlı ek görüntü (tek bir çoklu görüntü isteğinde birleştirilir)"
+            },
+            "image8": {
+                "name": "Görüntü 8",
+                "tooltip": "İsteğe bağlı ek görüntü (tek bir çoklu görüntü isteğinde birleştirilir)"
+            },
+            "image9": {
+                "name": "Görüntü 9",
+                "tooltip": "İsteğe bağlı ek görüntü (tek bir çoklu görüntü isteğinde birleştirilir)"
+            },
             "rule": {
                 "name": "Kural",
                 "tooltip": "Başlık oluşturma için önceden tanımlanmış kural"
