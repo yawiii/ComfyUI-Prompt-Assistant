@@ -326,12 +326,14 @@ class PromptAssistant {
         if (this.initialized) return;
 
         try {
-            // 检查版本号
-            if (!window.PromptAssistant_Version) {
-                logger.error("初始化时未找到版本号！这可能导致UI显示异常");
-            } else {
-                logger.debug(`初始化时检测到版本号: ${window.PromptAssistant_Version}`);
-            }
+            // 异步预热插件版本号（通过后端只读接口获取，不依赖静态生成的 version.js）
+            APIService.getVersion().then((version) => {
+                if (version) {
+                    logger.debug(`[PromptAssistant-Core] 触发:版本初始化 | 结果:成功 | 版本:${version}`);
+                } else {
+                    logger.warn("[PromptAssistant-Core] 触发:版本初始化 | 结果:未获取到版本号");
+                }
+            });
 
             // 初始化事件管理器
             EventManager.init();

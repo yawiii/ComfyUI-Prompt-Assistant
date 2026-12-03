@@ -8,6 +8,10 @@ import { logger } from '../utils/logger.js';
 // 用于存储进行中的请求的AbortController
 const runningRequests = new Map();
 
+// 插件版本号内存缓存（整个页面会话仅拉取一次）
+let cachedPluginVersion = null;
+let pluginVersionPromise = null;
+
 // ---基础路由推断逻辑---
 // 自动获取当前插件的挂载点，消除硬编码路径
 // 通过解析当前脚本的 URL，提取出 extensions/ 后的目录名
@@ -69,6 +73,46 @@ class APIService {
         const url = `${window.location.origin}${fullPath}`;
         // logger.debug(`构建API URL: ${url}`);
         return url;
+    }
+
+    /**
+     * 获取插件当前版本号（通过后端只读接口拉取并缓存）
+     * @returns {Promise<string|null>}
+     */
+    static async getVersion() {
+        if (cachedPluginVersion) {
+            return cachedPluginVersion;
+        }
+        if (pluginVersionPromise) {
+            return pluginVersionPromise;
+        }
+
+        pluginVersionPromise = (async () => {
+            try {
+                const response = await fetch(APIService.getApiUrl('/version'), {
+                    method: 'GET',
+                    cache: 'no-cache'
+                });
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                const data = await response.json();
+                const version = typeof data?.version === 'string' ? data.version.trim() : '';
+                if (version && version !== 'unknown') {
+                    cachedPluginVersion = version;
+                    window.PromptAssistant_Version = version;
+                    return version;
+                }
+                pluginVersionPromise = null;
+                return null;
+            } catch (error) {
+                pluginVersionPromise = null;
+                logger.warn(`[PromptAssistant-API] 触发:获取插件版本 | 结果:失败 | 错误:${error.message}`);
+                return null;
+            }
+        })();
+
+        return pluginVersionPromise;
     }
 
     /**

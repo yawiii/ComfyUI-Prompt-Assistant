@@ -53,6 +53,37 @@ REQUEST_PREFIX = "✨"
 WARN_PREFIX = "✨-⚠️"
 
 
+# ==================== 插件版本号只读缓存 ====================
+# 启动后仅从 pyproject.toml 读取一次并缓存于内存，避免运行时写入插件源码目录
+
+_CACHED_PLUGIN_VERSION: Optional[str] = None
+
+
+def get_plugin_version() -> str:
+    """
+    从插件根目录的 pyproject.toml 只读获取版本号并缓存
+    """
+    global _CACHED_PLUGIN_VERSION
+    if _CACHED_PLUGIN_VERSION is not None:
+        return _CACHED_PLUGIN_VERSION
+
+    try:
+        plugin_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        toml_path = os.path.join(plugin_root, "pyproject.toml")
+        with open(toml_path, "r", encoding="utf-8") as f:
+            content = f.read()
+        version_match = re.search(r'^version\s*=\s*["\']([^"\']+)["\']', content, re.MULTILINE)
+        if version_match:
+            _CACHED_PLUGIN_VERSION = version_match.group(1)
+            return _CACHED_PLUGIN_VERSION
+        print(f"{ERROR_PREFIX} 未在 pyproject.toml 中找到版本号")
+    except Exception as e:
+        print(f"{ERROR_PREFIX} 读取版本号失败: {str(e)}")
+
+    _CACHED_PLUGIN_VERSION = "unknown"
+    return _CACHED_PLUGIN_VERSION
+
+
 # ==================== 任务类型常量 ====================
 TASK_TRANSLATE = "翻译"
 TASK_EXPAND = "提示词优化"

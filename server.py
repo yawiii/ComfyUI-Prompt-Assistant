@@ -18,7 +18,8 @@ from .utils.common import (
     REQUEST_PREFIX, WARN_PREFIX,
     _ANSI_CLEAR_EOL,
     # 统一日志函数和常量
-    log_prepare, TASK_TRANSLATE, TASK_EXPAND, TASK_IMAGE_CAPTION, SOURCE_FRONTEND
+    log_prepare, TASK_TRANSLATE, TASK_EXPAND, TASK_IMAGE_CAPTION, SOURCE_FRONTEND,
+    get_plugin_version
 )
 from .utils.video import extract_frame_by_index, get_video_frame_info
 
@@ -68,6 +69,13 @@ def get_result_text(result):
     if 'text' in result and isinstance(result['text'], str):
         return result['text']
     return ''
+
+# ---插件元信息只读API---
+
+@PromptServer.instance.routes.get(f'{API_PREFIX}/version')
+async def get_version_info(request):
+    """获取当前插件版本号（从 pyproject.toml 只读缓存返回）"""
+    return web.json_response({"version": get_plugin_version()})
 
 # ---流式进度设置API---
 

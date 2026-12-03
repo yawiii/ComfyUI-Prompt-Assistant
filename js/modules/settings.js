@@ -1163,16 +1163,17 @@ export async function registerSettings() {
                         versionBadge.alt = "Version";
                         versionBadge.style.display = "block";
                         versionBadge.style.height = "20px";
+                        versionContainer.appendChild(versionBadge);
 
-                        // 从全局变量获取版本号
-                        if (!window.PromptAssistant_Version) {
-                            logger.error(tUI("未找到版本号，徽标将无法正确显示"));
-                            versionBadge.src = `https://img.shields.io/badge/%E7%89%88%E6%9C%AC-%E6%9C%AA%E7%9F%A5-red?style=flat`;
-                            versionContainer.appendChild(versionBadge);
-                        } else {
-                            const currentVersion = window.PromptAssistant_Version;
-                            versionBadge.src = `https://img.shields.io/badge/%E7%89%88%E6%9C%AC-${currentVersion}-green?style=flat`;
-                            versionContainer.appendChild(versionBadge);
+                        // 根据当前版本号渲染徽标并异步检查新版本
+                        const applyVersionBadge = (currentVersion) => {
+                            if (!currentVersion) {
+                                logger.error(tUI("未找到版本号，徽标将无法正确显示"));
+                                versionBadge.src = `https://img.shields.io/badge/%E7%89%88%E6%9C%AC-%E6%9C%AA%E7%9F%A5-red?style=flat`;
+                                return;
+                            }
+
+                            versionBadge.src = `https://img.shields.io/badge/%E7%89%88%E6%9C%AC-${encodeURIComponent(currentVersion)}-green?style=flat`;
 
                             // 使用缓存检查版本，避免重复请求
                             if (versionCheckCache.checked && versionCheckCache.hasUpdate) {
@@ -1205,6 +1206,15 @@ export async function registerSettings() {
                                 // 已检查过但没有更新
                                 versionBadge.title = `${tUI("当前已是最新版本:")} ${currentVersion}`;
                             }
+                        };
+
+                        // 优先使用已预热的缓存，未就绪时通过后端只读接口获取
+                        if (window.PromptAssistant_Version) {
+                            applyVersionBadge(window.PromptAssistant_Version);
+                        } else {
+                            APIService.getVersion().then((version) => {
+                                applyVersionBadge(version);
+                            });
                         }
 
                         cell.appendChild(versionLink);
