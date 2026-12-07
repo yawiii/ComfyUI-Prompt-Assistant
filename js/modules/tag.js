@@ -1437,7 +1437,7 @@ class TagManager {
                     // 添加加号图标点击事件
                     const addIconCleanup = EventManager.addDOMListener(addIconSpan, 'click', (e) => {
                         e.stopPropagation(); // 阻止事件冒泡，避免触发手风琴展开/收起
-                        this._handleAddTag(key, categoryName || key, addIconSpan);
+                        this._handleAddTag(key, tabName || categoryName || key, addIconSpan);
                     });
                     this.eventCleanups.push(addIconCleanup);
                 }
@@ -2878,8 +2878,15 @@ class TagManager {
                 throw new Error("加载标签数据失败");
             }
 
-            // 查找目标分类
-            let targetCategory = TagManager._findCategoryRecursively(data, categoryKey);
+            // 查找目标分类：若 categoryName 是父 Tab（顶级分类），先在该 Tab 内
+            // 查找，避免不同 Tab 下同名二级分类串位（见 #97）；未知时回退全局查找
+            let targetCategory = null;
+            if (categoryName && data[categoryName] && typeof data[categoryName] === 'object') {
+                targetCategory = TagManager._findCategoryRecursively(data[categoryName], categoryKey);
+            }
+            if (!targetCategory) {
+                targetCategory = TagManager._findCategoryRecursively(data, categoryKey);
+            }
 
             if (!targetCategory) {
                 // 如果分类不存在，创建新分类
