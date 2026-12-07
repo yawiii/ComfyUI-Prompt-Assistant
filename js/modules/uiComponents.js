@@ -2171,9 +2171,7 @@ export function createMultiSelectListbox(options) {
     // 关闭函数
     const close = () => {
         stopListboxLocalization();
-        if (overlay.parentNode) {
-            document.body.removeChild(overlay);
-        }
+        overlay.remove();
     };
 
     // 点击背景关闭
