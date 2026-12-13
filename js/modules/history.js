@@ -88,6 +88,9 @@ class HistoryManager {
      * 清理所有事件监听
      */
     static _cleanupEvents() {
+        // tooltip 挂载在 document.body 上，需要在弹窗关闭时单独清理
+        this._hideTooltip();
+
         // 执行并清空所有事件清理函数
         if (this.eventCleanups.length > 0) {
             this.eventCleanups.forEach(cleanup => {
